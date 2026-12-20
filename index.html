@@ -1,124 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>toonJSR.com</title>
+
 <style>
-  :root {
-    --blue: #0000ff;
-    /* header scales down on narrow screens, native size otherwise */
-    --top: min(63px, 7.08vw);
-    --bar: min(72px, 8.09vw);
-  }
-  html { background: #2b2b2b; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+  html, body { margin: 0; padding: 0; background: #111; }
+  body { color: #0000ff; font-family: Arial, Helvetica, sans-serif; }
+  a, a:visited { color: #0000ff; }
+  img { border: 0; }
+
+  /* The whole site: a box pinned to the top-left, half the screen wide, full height.
+     The background lives on this box, so it scales and moves with the site. */
+  .page {
+    width: 50vw; height: 100vh; height: 100dvh;
+    display: flex; flex-direction: column;
+    font-size: 1.25vw;
+    line-height: 1.3;
     background: #2b2b2b url(bg1.png) center top / cover no-repeat;
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    color: var(--blue);
   }
 
-  /* ---------- header ---------- */
-  header {
-    display: flex;
-    background: url(headertop.png) repeat-x 0 0 / auto var(--top);
-  }
-  .logo img { display: block; height: calc(var(--top) + var(--bar)); }
-  .right { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-  .top { height: var(--top); }
-  nav {
-    display: flex;
-    height: var(--bar);
-    background: url(barfill.png) repeat-x 0 0 / auto 100%;
-  }
-  nav a { display: block; }
-  nav img { display: block; height: var(--bar); }
+  /* ---- Header: logo piece + five sliced buttons (widths are % of the 890px original) ---- */
+  .head { flex: none; position: relative; z-index: 0; display: flex; align-items: flex-end; font-size: 0; line-height: 0; }
+  .head .headtop { position: absolute; z-index: -1; left: 24.0449%; top: 0; width: 75.9551%; height: auto; }
+  .head img { display: block; height: auto; flex: none; }
+  .head a { display: block; flex: none; line-height: 0; }
+  .head a img:hover { filter: brightness(0.85); }
+  .head a:active img { filter: brightness(0.7); }
 
-  /* ---------- page ---------- */
-  .back {
-    align-self: flex-end;
-    margin: 6px 8px 0;
-    font-size: clamp(16px, 2.6vw, 22px);
-    color: var(--blue);
-  }
-  main { flex: 1; display: flex; align-items: center; justify-content: center; }
+  /* ---- Go back link ---- */
+  .back { flex: none; text-align: right; padding: 0.4vw 0.8vw 0 0; font-size: 1.28em; }
 
-  /* ---------- big timer ---------- */
-  #timer { display: flex; gap: clamp(16px, 5vw, 64px); }
-  .unit { text-align: center; }
-  .num {
-    display: block;
-    font-weight: 800;
-    font-size: clamp(40px, 11vw, 112px);
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-  }
-  .lbl {
-    display: block;
-    margin-top: .7em;
-    padding-left: .15em;
-    font-weight: 700;
-    font-size: clamp(9px, 1.8vw, 20px);
-    letter-spacing: .15em;
-  }
+  /* ---- Middle: big countdown ---- */
+  .main { flex: 1 1 0; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .timer { display: flex; gap: 3vw; text-align: center; }
+  .unit .num { font-size: 7vw; font-weight: bold; line-height: 1; font-variant-numeric: tabular-nums; }
+  .unit .lbl { margin-top: 0.4vw; font-size: 1.3vw; font-weight: bold; letter-spacing: 0.15em; }
 
-  footer {
-    max-width: 640px;
-    padding: 8px;
-    font-size: clamp(14px, 2.4vw, 20px);
-  }
+  /* ---- Footer ---- */
+  .footer { flex: none; padding: 0 0 0.6vw 0.8%; }
+  .copy { font-size: 1.28em; }
 </style>
 </head>
 <body>
+<div class="page">
 
-<header>
-  <a class="logo" href="index.html"><img src="headerlogo.png" alt="toonJSR.com"></a>
-  <div class="right">
-    <div class="top"></div>
-    <nav>
-      <a href="index.html"><img src="homebtn.png" alt="home"></a>
-      <a href="schedule.html"><img src="schedulebtn.png" alt="schedule"></a>
-      <a href="shows.html"><img src="showsbtn.png" alt="shows"></a>
-      <a href="live.html"><img src="livebtn.png" alt="live"></a>
-      <a href="#"><img src="redjsrbtn.png" alt="redjsr"></a>
-    </nav>
+  <div class="head">
+    <img class="headtop" src="headertop.png" alt="">
+    <img src="headerlogo.png" alt="toonJSR" style="width:24.0449%">
+    <a href="index.html" style="width:14.3820%"><img src="homebtn.png" alt="home" style="width:100%"></a>
+    <img src="schedulebtn.png" alt="schedule" style="width:21.3483%">
+    <img src="showsbtn.png" alt="shows" style="width:15.8427%">
+    <img src="livebtn.png" alt="live" style="width:8.5393%">
+    <!-- put the redJSR site link in the href below -->
+    <a href="#" style="width:15.8427%"><img src="redjsrbtn.png" alt="redjsr" style="width:100%"></a>
   </div>
-</header>
 
-<a class="back" href="#">Go back to redJSR&gt;</a>
+  <div class="back"><a href="#">Go back to redJSR&gt;</a></div>
 
-<main>
-  <div id="timer">
-    <div class="unit"><span class="num" id="d">00</span><span class="lbl">DAYS</span></div>
-    <div class="unit"><span class="num" id="h">00</span><span class="lbl">HOURS</span></div>
-    <div class="unit"><span class="num" id="m">00</span><span class="lbl">MINUTES</span></div>
-    <div class="unit"><span class="num" id="s">00</span><span class="lbl">SECONDS</span></div>
+  <div class="main">
+    <div class="timer" id="timer">
+      <div class="unit"><div class="num" id="tD">0</div><div class="lbl">DAYS</div></div>
+      <div class="unit"><div class="num" id="tH">00</div><div class="lbl">HOURS</div></div>
+      <div class="unit"><div class="num" id="tM">00</div><div class="lbl">MINUTES</div></div>
+      <div class="unit"><div class="num" id="tS">00</div><div class="lbl">SECONDS</div></div>
+    </div>
   </div>
-</main>
 
-<footer>© 2023–2026 The redJSR Character System, Inc. All rights reserved.</footer>
+  <div class="footer">
+    <div class="copy" id="copyright">&copy; 2023&ndash;2026 The redJSR Character System, Inc.<br>All rights reserved.</div>
+  </div>
+
+</div>
 
 <script>
-  // Change this to your launch date
-  const TARGET = new Date('2027-01-01T00:00:00');
+  document.getElementById("copyright").innerHTML =
+    "&copy; 2023&ndash;" + new Date().getFullYear() + " The redJSR Character System, Inc.<br>All rights reserved.";
 
-  const pad = n => String(n).padStart(2, '0');
-  function tick() {
-    let t = Math.max(0, Math.floor((TARGET - Date.now()) / 1000));
-    const d = Math.floor(t / 86400); t %= 86400;
-    const h = Math.floor(t / 3600);  t %= 3600;
-    const m = Math.floor(t / 60);
-    document.getElementById('d').textContent = pad(d);
-    document.getElementById('h').textContent = pad(h);
-    document.getElementById('m').textContent = pad(m);
-    document.getElementById('s').textContent = pad(t % 60);
-  }
-  tick();
-  setInterval(tick, 1000);
+  // Countdown to January 3, 2027 (midnight, visitor's local time)
+  (function () {
+    var target = new Date(2027, 0, 3, 0, 0, 0).getTime();
+    var d = document.getElementById("tD"), h = document.getElementById("tH"),
+        m = document.getElementById("tM"), s = document.getElementById("tS");
+    function pad(n) { return n < 10 ? "0" + n : "" + n; }
+    function tick() {
+      var left = Math.max(0, Math.floor((target - Date.now()) / 1000));
+      d.textContent = Math.floor(left / 86400);
+      h.textContent = pad(Math.floor(left % 86400 / 3600));
+      m.textContent = pad(Math.floor(left % 3600 / 60));
+      s.textContent = pad(left % 60);
+    }
+    tick();
+    setInterval(tick, 250);
+  })();
 </script>
 </body>
 </html>
