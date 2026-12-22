@@ -77,9 +77,9 @@
   document.getElementById("copyright").innerHTML =
     "&copy; 2023&ndash;" + new Date().getFullYear() + " The redJSR Character System, Inc.<br>All rights reserved.";
 
-  // Countdown to January 3, 2027 (midnight, visitor's local time)
+  // Countdown to January 31, 2027 (midnight, visitor's local time)
   (function () {
-    var target = new Date(2027, 0, 3, 0, 0, 0).getTime();
+    var target = new Date(2027, 0, 31, 0, 0, 0).getTime();
     var d = document.getElementById("tD"), h = document.getElementById("tH"),
         m = document.getElementById("tM"), s = document.getElementById("tS");
     function pad(n) { return n < 10 ? "0" + n : "" + n; }
